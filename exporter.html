@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ChatGPT Exporter</title>
+  <link rel="stylesheet" href="exporter.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>ChatGPT Exporter</h1>
+      <p class="subtitle">
+        Export every chat (including project chats) as individual JSON files,
+        then merge them into one ChatGPT-format export. Resumable with
+        automatic retry on rate limits.
+      </p>
+    </header>
+
+    <section class="card">
+      <h2><span class="step">1</span> Output location</h2>
+      <div class="row settings">
+        <label style="flex:1">
+          <span>Subfolder name (inside your Downloads folder)</span>
+          <input type="text" id="subfolder" value="chatgpt-export" spellcheck="false" autocomplete="off" />
+        </label>
+      </div>
+      <p class="hint">
+        Files will be saved to
+        <span class="mono" id="subfolder-hint">Downloads/chatgpt-export/chats/&lt;title&gt;__&lt;id&gt;.json</span>.<br />
+        The merged export goes to
+        <span class="mono">Downloads/&lt;subfolder&gt;/conversations_&lt;timestamp&gt;.json</span>.<br />
+        You can change the base Downloads folder in
+        <a href="#" id="open-dl-settings" class="link">Brave's download settings</a>.
+        Make sure <strong>"Ask where to save each file"</strong> is
+        <strong>turned off</strong> there — otherwise you'll get a dialog for every single chat.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">2</span> Settings</h2>
+      <div class="row settings">
+        <label>
+          <span>Delay between requests (ms)</span>
+          <input type="number" id="request-delay" value="800" min="0" step="100" />
+        </label>
+        <label>
+          <span>Retry wait on error (s)</span>
+          <input type="number" id="retry-delay" value="30" min="1" step="1" />
+        </label>
+        <label>
+          <span>Conversations per page</span>
+          <input type="number" id="page-size" value="100" min="10" max="500" step="10" />
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">3</span> Export</h2>
+      <div class="row">
+        <button id="start-btn" class="btn primary">Start export</button>
+        <button id="stop-btn" class="btn" disabled>Stop</button>
+        <button id="merge-btn" class="btn">Merge files only</button>
+        <button id="clear-data-btn" class="btn danger">Clear local cache</button>
+      </div>
+      <div class="status-row">
+        <div>Status: <strong id="status">Idle</strong></div>
+        <span id="progress-text" class="progress-text">0 / 0</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <p class="hint" id="db-count"></p>
+    </section>
+
+    <section class="card">
+      <div class="log-header">
+        <h2>Log</h2>
+        <button id="clear-log-btn" class="btn tiny">Clear</button>
+      </div>
+      <div id="log" class="log" aria-live="polite"></div>
+    </section>
+
+    <footer>
+      <p class="hint">
+        You must be logged in to
+        <a href="https://chatgpt.com" target="_blank" rel="noopener" class="link">chatgpt.com</a>
+        in this browser. The extension reads your existing session — no API key
+        needed, and nothing is sent anywhere except chatgpt.com.
+      </p>
+    </footer>
+  </main>
+
+  <script src="exporter.js"></script>
+</body>
+</html>
